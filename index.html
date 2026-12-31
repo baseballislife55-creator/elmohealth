@@ -188,18 +188,21 @@
             <!-- 記録入力カード -->
             <div class="bg-white rounded-3xl shadow-sm border border-cream-200 overflow-hidden">
                 <!-- カテゴリ切り替えタブ -->
-                <div class="grid grid-cols-4 bg-cream-100 p-1.5 gap-1">
-                    <button type="button" data-form-tab="food" class="form-tab-btn py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-white text-amber-700 shadow-sm">
+                <div class="grid grid-cols-5 bg-cream-100 p-1.5 gap-1">
+                    <button type="button" data-form-tab="food" class="form-tab-btn py-2.5 rounded-2xl text-[11px] sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition bg-white text-amber-700 shadow-sm">
                         <span class="text-base">🍽️</span><span>ごはん</span>
                     </button>
-                    <button type="button" data-form-tab="poop" class="form-tab-btn py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-warm-muted hover:text-warm-brown">
+                    <button type="button" data-form-tab="poop" class="form-tab-btn py-2.5 rounded-2xl text-[11px] sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition text-warm-muted hover:text-warm-brown">
                         <span class="text-base">💩</span><span>うんち</span>
                     </button>
-                    <button type="button" data-form-tab="walk" class="form-tab-btn py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-warm-muted hover:text-warm-brown">
+                    <button type="button" data-form-tab="walk" class="form-tab-btn py-2.5 rounded-2xl text-[11px] sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition text-warm-muted hover:text-warm-brown">
                         <span class="text-base">🐾</span><span>散歩</span>
                     </button>
-                    <button type="button" data-form-tab="snack" class="form-tab-btn py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-warm-muted hover:text-warm-brown">
+                    <button type="button" data-form-tab="snack" class="form-tab-btn py-2.5 rounded-2xl text-[11px] sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition text-warm-muted hover:text-warm-brown">
                         <span class="text-base">🦴</span><span>おやつ</span>
+                    </button>
+                    <button type="button" data-form-tab="health" class="form-tab-btn py-2.5 rounded-2xl text-[11px] sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition text-warm-muted hover:text-warm-brown">
+                        <span class="text-base">🏥</span><span>体調</span>
                     </button>
                 </div>
 
@@ -354,6 +357,50 @@
                             おやつを記録する
                         </button>
                     </form>
+
+                    <!-- 5. 体調・お薬入力フォーム -->
+                    <form id="form-health" class="record-form hidden space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <label class="text-sm font-bold text-warm-brown">時間</label>
+                            <input type="time" id="health-time" required class="bg-cream-50 border border-cream-200 rounded-2xl px-4 py-2 font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-rose-300">
+                        </div>
+
+                        <!-- 体調音声入力エリア -->
+                        <div class="space-y-2">
+                            <button type="button" id="voice-btn-health" data-voice-target="health" class="voice-btn w-full py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-900 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                                <span class="text-lg">🎤</span>
+                                <span class="voice-btn-label">音声で入力（例：「白い泡を吐いた」「薬を飲ませた」）</span>
+                            </button>
+                            <div id="voice-status-health" class="hidden rounded-2xl p-3 text-xs leading-relaxed border"></div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-warm-brown">種類</label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" data-health-cat="吐いた" class="health-cat-btn py-3 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 font-bold text-sm transition">
+                                    🤮 吐いた
+                                </button>
+                                <button type="button" data-health-cat="お薬" class="health-cat-btn py-3 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">
+                                    💊 お薬
+                                </button>
+                                <button type="button" data-health-cat="病院" class="health-cat-btn py-3 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">
+                                    🏥 病院
+                                </button>
+                                <button type="button" data-health-cat="体調メモ" class="health-cat-btn py-3 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">
+                                    🩺 体調メモ
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-warm-brown">メモ（様子・薬の名前・量など）</label>
+                            <textarea id="health-memo" rows="3" placeholder="例：食後に少し吐いた（白い泡）、整腸剤を1錠飲ませた等" class="w-full bg-cream-50 border border-cream-200 rounded-2xl p-3.5 text-warm-brown focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-base shadow-sm transition active:scale-[0.98]">
+                            体調・お薬を記録する
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -427,11 +474,81 @@
             </div>
         </section>
 
+        <!-- ==================== 体調一覧タブ ==================== -->
+        <section id="view-health" class="hidden space-y-5">
+            <!-- 直近30日のサマリー -->
+            <div class="bg-gradient-to-br from-rose-50 to-amber-50 rounded-3xl p-4 sm:p-5 shadow-sm border border-rose-200/70 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-rose-900 flex items-center gap-1.5">
+                        <span class="text-base">🏥</span> 直近30日間の体調サマリー
+                    </h2>
+                    <span class="text-[11px] font-bold text-rose-700 bg-white/80 px-2.5 py-0.5 rounded-full">病院での確認に</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-white/85 rounded-2xl p-2.5 border border-rose-100">
+                        <div class="text-[11px] font-bold text-rose-700 mb-0.5">🤮 吐いた</div>
+                        <div class="text-lg font-bold text-warm-brown"><span id="healthStatVomit">0</span><span class="text-[10px] font-normal ml-0.5">回</span></div>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl p-2.5 border border-indigo-100">
+                        <div class="text-[11px] font-bold text-indigo-700 mb-0.5">💊 お薬</div>
+                        <div class="text-lg font-bold text-warm-brown"><span id="healthStatMed">0</span><span class="text-[10px] font-normal ml-0.5">回</span></div>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl p-2.5 border border-teal-100">
+                        <div class="text-[11px] font-bold text-teal-700 mb-0.5">🏥 病院</div>
+                        <div class="text-lg font-bold text-warm-brown"><span id="healthStatHospital">0</span><span class="text-[10px] font-normal ml-0.5">回</span></div>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl p-2.5 border border-sky-100">
+                        <div class="text-[11px] font-bold text-sky-700 mb-0.5">💧 軟便</div>
+                        <div class="text-lg font-bold text-warm-brown"><span id="healthStatSoftPoop">0</span><span class="text-[10px] font-normal ml-0.5">回</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 絞り込みフィルター -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-cream-200 space-y-3">
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-health-filter="all" class="health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white shadow-xs transition">
+                        すべて
+                    </button>
+                    <button type="button" data-health-filter="吐いた" class="health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-warm-muted hover:text-warm-brown transition">
+                        🤮 吐いた
+                    </button>
+                    <button type="button" data-health-filter="お薬" class="health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-warm-muted hover:text-warm-brown transition">
+                        💊 お薬
+                    </button>
+                    <button type="button" data-health-filter="病院" class="health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-warm-muted hover:text-warm-brown transition">
+                        🏥 病院
+                    </button>
+                    <button type="button" data-health-filter="体調メモ" class="health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-warm-muted hover:text-warm-brown transition">
+                        🩺 体調メモ
+                    </button>
+                </div>
+
+                <label class="flex items-center gap-2 pt-2 border-t border-cream-100 cursor-pointer select-none">
+                    <input type="checkbox" id="includeSoftPoopCheck" checked class="w-4 h-4 accent-sky-500 rounded">
+                    <span class="text-xs font-bold text-warm-brown">💩 うんち（軟）も一緒に一覧表示する</span>
+                </label>
+            </div>
+
+            <!-- 体調記録一覧（新しい順） -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-base font-bold text-warm-brown flex items-center gap-1.5">
+                        <span>📋</span> 体調・お薬の履歴（新しい順）
+                    </h3>
+                    <span id="healthListCount" class="text-xs font-bold text-warm-muted bg-cream-200 px-2.5 py-0.5 rounded-full">0件</span>
+                </div>
+                <div id="healthList" class="space-y-3">
+                    <!-- JSでカードを生成 -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- 下部タブナビゲーション -->
     <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-cream-200 px-4 py-2 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <div class="max-w-md mx-auto grid grid-cols-2 gap-3">
+        <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
             <button id="navRecordBtn" class="flex flex-col items-center justify-center py-2 rounded-2xl bg-amber-50 text-amber-700 font-bold transition">
                 <span class="text-xl leading-none mb-1">📝</span>
                 <span class="text-xs">記録する</span>
@@ -439,6 +556,10 @@
             <button id="navGraphBtn" class="flex flex-col items-center justify-center py-2 rounded-2xl text-warm-muted hover:bg-cream-50 font-bold transition">
                 <span class="text-xl leading-none mb-1">📊</span>
                 <span class="text-xs">グラフ</span>
+            </button>
+            <button id="navHealthBtn" class="flex flex-col items-center justify-center py-2 rounded-2xl text-warm-muted hover:bg-cream-50 font-bold transition">
+                <span class="text-xl leading-none mb-1">🏥</span>
+                <span class="text-xs">体調一覧</span>
             </button>
         </div>
     </nav>
@@ -544,10 +665,13 @@
             gasUrl: DEFAULT_GAS_URL,
             isSyncing: false,
             selectedDate: getTodayStr(),
-            activeTab: 'record', // 'record' | 'graph'
-            activeFormTab: 'food', // 'food' | 'poop' | 'walk' | 'snack'
+            activeTab: 'record', // 'record' | 'graph' | 'health'
+            activeFormTab: 'food', // 'food' | 'poop' | 'walk' | 'snack' | 'health'
             poopSize: '大',
             poopCond: '良',
+            healthCategory: '吐いた', // '吐いた' | 'お薬' | '病院' | '体調メモ'
+            healthFilter: 'all', // 'all' | '吐いた' | 'お薬' | '病院' | '体調メモ'
+            includeSoftPoop: true,
             graphMode: 'week', // 'week' | 'month'
             graphRefDate: new Date(), // グラフの基準日
             chartInstance: null
@@ -653,6 +777,7 @@
                     saveLocalRecords();
                     renderRecordView();
                     if (state.activeTab === 'graph') renderGraphView();
+                    if (state.activeTab === 'health') renderHealthView();
                     setSyncStatus('ok', `共有シート同期済み (${getCurrentTimeStr()})`);
                     if (showFeedback) showToast('最新データを読み込みました！☁️');
                 } else {
@@ -762,6 +887,18 @@
             document.getElementById('poop-time').value = now;
             document.getElementById('walk-time').value = now;
             document.getElementById('snack-time').value = now;
+            document.getElementById('health-time').value = now;
+        }
+
+        // 体調カテゴリごとのデザイン定義
+        function getHealthCategoryMeta(cat) {
+            const map = {
+                '吐いた': { icon: '🤮', bg: 'bg-rose-100 text-rose-700', badge: 'bg-rose-50 text-rose-700 border border-rose-200' },
+                'お薬': { icon: '💊', bg: 'bg-indigo-100 text-indigo-700', badge: 'bg-indigo-50 text-indigo-700 border border-indigo-200' },
+                '病院': { icon: '🏥', bg: 'bg-teal-100 text-teal-700', badge: 'bg-teal-50 text-teal-700 border border-teal-200' },
+                '体調メモ': { icon: '🩺', bg: 'bg-amber-100 text-amber-800', badge: 'bg-amber-50 text-amber-800 border border-amber-200' }
+            };
+            return map[cat] || map['体調メモ'];
         }
 
         // ごはん入力中のリアルタイム合計更新
@@ -889,6 +1026,21 @@
                         </div>
                         ${memoHtml}
                     `;
+                } else if (rec.type === 'health') {
+                    const cat = rec.condition || '体調メモ';
+                    const meta = getHealthCategoryMeta(cat);
+                    badgeHtml = `<div class="w-11 h-11 rounded-2xl ${meta.bg} flex items-center justify-center text-xl shrink-0">${meta.icon}</div>`;
+                    const memoHtml = rec.memo
+                        ? `<p class="text-xs text-warm-brown/85 whitespace-pre-wrap leading-relaxed mt-1.5">${escapeHtml(rec.memo)}</p>`
+                        : `<p class="text-xs text-warm-muted mt-1">メモなし</p>`;
+                    contentHtml = `
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-warm-muted bg-cream-100 px-2 py-0.5 rounded-lg">${escapeHtml(rec.time)}</span>
+                            <span class="text-sm font-bold text-warm-brown">体調・お薬</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${meta.badge}">${escapeHtml(cat)}</span>
+                        </div>
+                        ${memoHtml}
+                    `;
                 }
 
                 card.innerHTML = `
@@ -908,8 +1060,9 @@
             });
         }
 
-        // XSS対策用HTMLエスケープ
+        // HTMLエスケープ
         function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
             return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -918,107 +1071,217 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // レコード追加（ローカル即反映＋スプレッドシート送信）
-        function addRecord(record, toastMessage) {
-            state.records.push(record);
+        // レコード追加（ローカル保存＋クラウド送信）
+        function addRecord(rec, toastMsg = '記録しました！') {
+            state.records.push(rec);
             saveLocalRecords();
             renderRecordView();
             if (state.activeTab === 'graph') renderGraphView();
-            showToast(toastMessage);
-            postToCloud({ action: 'add', record });
+            if (state.activeTab === 'health') renderHealthView();
+            showToast(toastMsg);
+            postToCloud({ action: 'add', record: rec });
         }
 
-        // レコード削除（ローカル即反映＋スプレッドシート送信）
+        // レコード削除（ローカル保存＋クラウド送信）
         async function deleteRecord(id) {
             const ok = await showConfirm({
                 title: 'この記録を削除しますか？',
-                message: '共有スプレッドシートからも削除され、元に戻せません。',
+                message: '削除すると共有スプレッドシートからも消去されます。',
                 okText: '削除する',
                 icon: '🗑️'
             });
             if (!ok) return;
+
             state.records = state.records.filter(r => r.id !== id);
             saveLocalRecords();
             renderRecordView();
             if (state.activeTab === 'graph') renderGraphView();
+            if (state.activeTab === 'health') renderHealthView();
             showToast('記録を削除しました');
             postToCloud({ action: 'delete', id });
         }
 
-        // ==================== 画面描画：グラフタブ ====================
-        function renderGraphView() {
-            const ref = new Date(state.graphRefDate.getFullYear(), state.graphRefDate.getMonth(), state.graphRefDate.getDate());
-            const dates = [];
-            let labelText = '';
+        // ==================== 画面描画：体調一覧タブ ====================
+        function renderHealthView() {
+            // 直近30日間の基準日（YYYY-MM-DD）
+            const cutoff = new Date();
+            cutoff.setDate(cutoff.getDate() - 30);
+            const cutoffStr = formatDateStr(cutoff);
 
-            if (state.graphMode === 'week') {
-                const start = new Date(ref);
-                start.setDate(ref.getDate() - 6);
-                for (let i = 0; i < 7; i++) {
-                    const d = new Date(start);
-                    d.setDate(start.getDate() + i);
-                    dates.push(d);
+            let statVomit = 0;
+            let statMed = 0;
+            let statHospital = 0;
+            let statSoftPoop = 0;
+
+            state.records.forEach(r => {
+                if (!r.date || r.date < cutoffStr) return;
+                if (r.type === 'health') {
+                    if (r.condition === '吐いた') statVomit++;
+                    else if (r.condition === 'お薬') statMed++;
+                    else if (r.condition === '病院') statHospital++;
+                } else if (r.type === 'poop' && r.condition === '軟') {
+                    statSoftPoop++;
                 }
-                labelText = `${start.getMonth() + 1}/${start.getDate()} 〜 ${ref.getMonth() + 1}/${ref.getDate()}`;
-            } else {
-                const year = ref.getFullYear();
-                const month = ref.getMonth();
-                const lastDay = new Date(year, month + 1, 0).getDate();
-                for (let day = 1; day <= lastDay; day++) {
-                    dates.push(new Date(year, month, day));
-                }
-                labelText = `${year}年 ${month + 1}月`;
+            });
+
+            document.getElementById('healthStatVomit').textContent = statVomit;
+            document.getElementById('healthStatMed').textContent = statMed;
+            document.getElementById('healthStatHospital').textContent = statHospital;
+            document.getElementById('healthStatSoftPoop').textContent = statSoftPoop;
+
+            // 絞り込み抽出（新しい順）
+            const filtered = state.records
+                .filter(r => {
+                    if (r.type === 'health') {
+                        const cat = r.condition || '体調メモ';
+                        return state.healthFilter === 'all' || cat === state.healthFilter;
+                    }
+                    if (r.type === 'poop' && r.condition === '軟') {
+                        return state.includeSoftPoop;
+                    }
+                    return false;
+                })
+                .sort((a, b) => {
+                    const cmpDate = (b.date || '').localeCompare(a.date || '');
+                    if (cmpDate !== 0) return cmpDate;
+                    return (b.time || '').localeCompare(a.time || '');
+                });
+
+            document.getElementById('healthListCount').textContent = `${filtered.length}件`;
+            const listEl = document.getElementById('healthList');
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white/60 border border-dashed border-cream-200 rounded-3xl p-8 text-center space-y-2">
+                        <div class="text-3xl">🏥</div>
+                        <p class="text-sm font-bold text-warm-muted">該当する体調・お薬の記録はありません</p>
+                        <p class="text-xs text-warm-muted/80">「記録する」タブの「🏥 体調」から記録できます</p>
+                    </div>
+                `;
+                return;
             }
 
-            document.getElementById('periodLabel').textContent = labelText;
+            filtered.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-4 shadow-sm border border-cream-200 flex items-start gap-3.5 transition hover:shadow-md';
 
+                let badgeHtml = '';
+                let labelHtml = '';
+                let memoHtml = '';
+
+                if (rec.type === 'health') {
+                    const cat = rec.condition || '体調メモ';
+                    const meta = getHealthCategoryMeta(cat);
+                    badgeHtml = `<div class="w-11 h-11 rounded-2xl ${meta.bg} flex items-center justify-center text-xl shrink-0">${meta.icon}</div>`;
+                    labelHtml = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${meta.badge}">${escapeHtml(cat)}</span>`;
+                    memoHtml = rec.memo
+                        ? `<p class="text-xs text-warm-brown/90 whitespace-pre-wrap leading-relaxed mt-1.5">${escapeHtml(rec.memo)}</p>`
+                        : `<p class="text-xs text-warm-muted mt-1">メモなし</p>`;
+                } else {
+                    badgeHtml = `<div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">💩</div>`;
+                    labelHtml = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">うんち（軟 / 量:${escapeHtml(rec.size || '-')}）</span>`;
+                    memoHtml = rec.memo
+                        ? `<p class="text-xs text-warm-brown/90 whitespace-pre-wrap leading-relaxed mt-1.5">${escapeHtml(rec.memo)}</p>`
+                        : '';
+                }
+
+                const [y] = (rec.date || '').split('-');
+                const dateLabel = rec.date ? `${y}年 ${formatDisplayDate(rec.date)}` : '';
+
+                card.innerHTML = `
+                    ${badgeHtml}
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="text-xs font-bold text-warm-brown bg-cream-100 px-2 py-0.5 rounded-lg">${escapeHtml(dateLabel)} ${escapeHtml(rec.time || '')}</span>
+                            ${labelHtml}
+                        </div>
+                        ${memoHtml}
+                    </div>
+                    <button type="button" class="delete-rec-btn p-2 rounded-xl text-warm-muted/60 hover:text-rose-500 hover:bg-rose-50 transition shrink-0" aria-label="削除">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                `;
+
+                card.querySelector('.delete-rec-btn').addEventListener('click', () => deleteRecord(rec.id));
+                listEl.appendChild(card);
+            });
+        }
+
+        // ==================== 画面描画：グラフタブ ====================
+        function renderGraphView() {
+            const dates = [];
             const labels = [];
-            const dataVeg = [];
-            const dataCan = [];
-            const dataPotato = [];
-            const dataFish = [];
-            const dataOther = [];
+            const ref = new Date(state.graphRefDate.getFullYear(), state.graphRefDate.getMonth(), state.graphRefDate.getDate());
+
+            if (state.graphMode === 'week') {
+                // 基準日を含む直近7日間（基準日の6日前〜基準日）
+                for (let i = 6; i >= 0; i--) {
+                    const dt = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - i);
+                    dates.push(formatDateStr(dt));
+                    labels.push(`${dt.getMonth() + 1}/${dt.getDate()}`);
+                }
+                const startDt = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - 6);
+                document.getElementById('periodLabel').textContent =
+                    `${startDt.getFullYear()}/${startDt.getMonth() + 1}/${startDt.getDate()} 〜 ${ref.getMonth() + 1}/${ref.getDate()}`;
+            } else {
+                // 基準日の属する1ヶ月間
+                const y = ref.getFullYear();
+                const m = ref.getMonth();
+                const daysInMonth = new Date(y, m + 1, 0).getDate();
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dt = new Date(y, m, d);
+                    dates.push(formatDateStr(dt));
+                    labels.push(`${d}日`);
+                }
+                document.getElementById('periodLabel').textContent = `${y}年 ${m + 1}月`;
+            }
+
+            // 日別の食材集計マップ
+            const dailyMap = {};
+            dates.forEach(d => {
+                dailyMap[d] = { veg: 0, can: 0, potato: 0, fish: 0, other: 0 };
+            });
+
+            state.records.forEach(r => {
+                if (r.type === 'food' && dailyMap[r.date]) {
+                    dailyMap[r.date].veg += Number(r.veg) || 0;
+                    dailyMap[r.date].can += Number(r.can) || 0;
+                    dailyMap[r.date].potato += Number(r.potato) || 0;
+                    dailyMap[r.date].fish += Number(r.fish) || 0;
+                    dailyMap[r.date].other += Number(r.other) || 0;
+                }
+            });
+
+            const vegData = [];
+            const canData = [];
+            const potatoData = [];
+            const fishData = [];
+            const otherData = [];
 
             let periodTotal = 0;
             let activeDays = 0;
-            const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
 
-            dates.forEach(dt => {
-                const dateStr = formatDateStr(dt);
-                if (state.graphMode === 'week') {
-                    labels.push(`${dt.getMonth() + 1}/${dt.getDate()}(${dayNames[dt.getDay()]})`);
-                } else {
-                    labels.push(`${dt.getDate()}日`);
-                }
+            dates.forEach(d => {
+                const item = dailyMap[d];
+                vegData.push(item.veg);
+                canData.push(item.can);
+                potatoData.push(item.potato);
+                fishData.push(item.fish);
+                otherData.push(item.other);
 
-                let v = 0, c = 0, p = 0, f = 0, o = 0;
-                state.records.forEach(r => {
-                    if (r.date === dateStr && r.type === 'food') {
-                        v += Number(r.veg) || 0;
-                        c += Number(r.can) || 0;
-                        p += Number(r.potato) || 0;
-                        f += Number(r.fish) || 0;
-                        o += Number(r.other) || 0;
-                    }
-                });
-
-                const daySum = v + c + p + f + o;
+                const daySum = item.veg + item.can + item.potato + item.fish + item.other;
                 if (daySum > 0) {
                     periodTotal += daySum;
                     activeDays++;
                 }
-
-                dataVeg.push(v);
-                dataCan.push(c);
-                dataPotato.push(p);
-                dataFish.push(f);
-                dataOther.push(o);
             });
 
+            const avg = activeDays > 0 ? Math.round(periodTotal / activeDays) : 0;
+            document.getElementById('statAvg').textContent = avg.toLocaleString();
             document.getElementById('statTotal').textContent = periodTotal.toLocaleString();
-            document.getElementById('statAvg').textContent = activeDays > 0
-                ? Math.round(periodTotal / activeDays).toLocaleString()
-                : '0';
 
             const ctx = document.getElementById('foodChart').getContext('2d');
             if (state.chartInstance) {
@@ -1030,11 +1293,11 @@
                 data: {
                     labels,
                     datasets: [
-                        { label: '野菜', data: dataVeg, backgroundColor: '#6EE7B7', borderRadius: 4 },
-                        { label: '缶詰', data: dataCan, backgroundColor: '#FDBA74', borderRadius: 4 },
-                        { label: '芋', data: dataPotato, backgroundColor: '#FCD34D', borderRadius: 4 },
-                        { label: '魚', data: dataFish, backgroundColor: '#7DD3FC', borderRadius: 4 },
-                        { label: 'その他', data: dataOther, backgroundColor: '#D8B4FE', borderRadius: 4 }
+                        { label: '野菜', data: vegData, backgroundColor: '#52B788', borderRadius: 4 },
+                        { label: '缶詰', data: canData, backgroundColor: '#F2994A', borderRadius: 4 },
+                        { label: '芋', data: potatoData, backgroundColor: '#F2C94C', borderRadius: 4 },
+                        { label: '魚', data: fishData, backgroundColor: '#56CCF2', borderRadius: 4 },
+                        { label: 'その他', data: otherData, backgroundColor: '#BB6BD9', borderRadius: 4 }
                     ]
                 },
                 options: {
@@ -1053,7 +1316,7 @@
                         tooltip: {
                             callbacks: {
                                 footer: (items) => {
-                                    const sum = items.reduce((acc, item) => acc + (item.parsed.y || 0), 0);
+                                    const sum = items.reduce((acc, it) => acc + (it.parsed.y || 0), 0);
                                     return `合計: ${sum}g`;
                                 }
                             }
@@ -1063,17 +1326,15 @@
                         x: {
                             stacked: true,
                             grid: { display: false },
-                            ticks: {
-                                color: '#8C7A6B',
-                                font: { family: '"Zen Maru Gothic", sans-serif', size: 10 }
-                            }
+                            ticks: { color: '#8C7A6B', font: { size: 11 } }
                         },
                         y: {
                             stacked: true,
                             beginAtZero: true,
-                            grid: { color: '#F3ECE1' },
+                            grid: { color: '#EFE6D5' },
                             ticks: {
                                 color: '#8C7A6B',
+                                font: { size: 11 },
                                 callback: (v) => `${v}g`
                             }
                         }
@@ -1155,6 +1416,26 @@
                         memo: snackMemos[i % snackMemos.length]
                     });
                 }
+
+                if (i === 1) {
+                    sample.push({
+                        id: `${baseId}_h1`,
+                        date: dateStr,
+                        time: '19:30',
+                        type: 'health',
+                        condition: 'お薬',
+                        memo: '整腸剤を1錠、ごはんに混ぜて完食'
+                    });
+                } else if (i === 4) {
+                    sample.push({
+                        id: `${baseId}_h2`,
+                        date: dateStr,
+                        time: '06:40',
+                        type: 'health',
+                        condition: '吐いた',
+                        memo: '朝方に白い泡を少し吐いた。その後は元気あり'
+                    });
+                }
             }
             return sample;
         }
@@ -1163,7 +1444,7 @@
         const voiceState = {
             recognition: null,
             isRecording: false,
-            activeTarget: null // 'food' | 'poop' | 'walk' | 'snack'
+            activeTarget: null // 'food' | 'poop' | 'walk' | 'snack' | 'health'
         };
 
         const VOICE_BTN_DEFAULTS = {
@@ -1182,6 +1463,10 @@
             snack: {
                 baseClass: 'voice-btn w-full py-3 px-4 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-pink-900 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]',
                 label: '音声でメモを入力'
+            },
+            health: {
+                baseClass: 'voice-btn w-full py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-900 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]',
+                label: '音声で入力（例：「白い泡を吐いた」「薬を飲ませた」）'
             }
         };
 
@@ -1263,20 +1548,46 @@
             });
         }
 
+        // 体調カテゴリボタンをプログラムから切り替えるヘルパー
+        function setHealthCategory(cat) {
+            state.healthCategory = cat;
+            const activeStyles = {
+                '吐いた': 'border-rose-400 bg-rose-50 text-rose-900',
+                'お薬': 'border-indigo-400 bg-indigo-50 text-indigo-900',
+                '病院': 'border-teal-400 bg-teal-50 text-teal-900',
+                '体調メモ': 'border-amber-400 bg-amber-50 text-amber-900'
+            };
+            document.querySelectorAll('.health-cat-btn').forEach(b => {
+                if (b.dataset.healthCat === cat) {
+                    b.className = `health-cat-btn py-3 rounded-2xl border-2 font-bold text-sm transition ${activeStyles[cat] || activeStyles['体調メモ']}`;
+                } else {
+                    b.className = 'health-cat-btn py-3 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition';
+                }
+            });
+        }
+
+        // 体調音声テキストから種類を自動判定
+        function parseHealthSpeech(text) {
+            if (/吐|はいた|はき|嘔吐|おうと|戻した|もどした|ゲロ/.test(text)) return '吐いた';
+            if (/薬|くすり|錠|投薬|飲ませた|のませた|サプリ|整腸/.test(text)) return 'お薬';
+            if (/病院|びょういん|診察|獣医|ワクチン|予防接種|注射/.test(text)) return '病院';
+            return null;
+        }
+
         // うんち音声テキストから量・状態を自動判定
         function parsePoopSpeech(text) {
-            const sizeLargeKeywords = ['大', 'おおきい', '大きい', 'おおきめ', '大きめ', '多め', '多い', 'たっぷり'];
-            const sizeSmallKeywords = ['小', 'ちいさい', '小さい', 'ちいさめ', '小さめ', '少なめ', '少ない', '少し', 'ちょっと'];
-            const condGoodKeywords = ['良', 'よい', '良い', 'いい', '普通', 'ふつう', '硬い', 'かたい', 'しっかり', '正常'];
-            const condSoftKeywords = ['軟', 'やわらかい', '柔らかい', 'やわらかめ', '柔らかめ', '軟便', 'なんべん', 'ゆるい', '緩い', '下痢', 'げり', 'べちゃ'];
-
             let detectedSize = null;
             let detectedCond = null;
 
-            if (sizeLargeKeywords.some(k => text.includes(k))) {
-                detectedSize = '大';
-            } else if (sizeSmallKeywords.some(k => text.includes(k))) {
+            const sizeLargeKeywords = ['大きい', '大きめ', 'たっぷり', '多い', '多め', '大'];
+            const sizeSmallKeywords = ['小さい', '小さめ', '少ない', '少なめ', 'すこし', '少し', 'ちょっと', '小'];
+            const condSoftKeywords = ['軟', 'やわらか', '柔らか', 'ゆるい', '緩い', '下痢', 'げり', '水っぽ'];
+            const condGoodKeywords = ['良', 'いい', '良い', 'よい', 'ちょうど', '普通', 'ふつう', 'しっかり', 'きれい', '綺麗'];
+
+            if (sizeSmallKeywords.some(k => text.includes(k))) {
                 detectedSize = '小';
+            } else if (sizeLargeKeywords.some(k => text.includes(k))) {
+                detectedSize = '大';
             }
 
             if (condSoftKeywords.some(k => text.includes(k))) {
@@ -1470,6 +1781,16 @@
                         appendTextToTextarea('snack-memo', text);
                         setVoiceStatusBox('snack', 'success', `認識結果：「${escapeHtml(text)}」をメモに入力しました`);
                         showToast('おやつメモに入力しました！');
+                    } else if (target === 'health') {
+                        appendTextToTextarea('health-memo', text);
+                        const detectedCat = parseHealthSpeech(text);
+                        if (detectedCat) {
+                            setHealthCategory(detectedCat);
+                            setVoiceStatusBox('health', 'success', `認識結果：「${escapeHtml(text)}」<br>→ 種類を <strong>${detectedCat}</strong> に選択しました`);
+                        } else {
+                            setVoiceStatusBox('health', 'success', `認識結果：「${escapeHtml(text)}」をメモに入力しました`);
+                        }
+                        showToast('体調メモに入力しました！');
                     }
                 };
 
@@ -1561,6 +1882,11 @@
                 btn.addEventListener('click', () => setPoopCond(btn.dataset.poopCond));
             });
 
+            // 体調カテゴリ選択ボタン
+            document.querySelectorAll('.health-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => setHealthCategory(btn.dataset.healthCat));
+            });
+
             // 音声入力ボタン
             document.querySelectorAll('.voice-btn').forEach(btn => {
                 btn.addEventListener('click', () => toggleVoiceInput(btn.dataset.voiceTarget));
@@ -1645,28 +1971,72 @@
                 addRecord(rec, 'おやつを記録しました！🦴');
             });
 
+            document.getElementById('form-health').addEventListener('submit', (e) => {
+                e.preventDefault();
+                stopVoiceInput();
+                const rec = {
+                    id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+                    date: state.selectedDate,
+                    time: document.getElementById('health-time').value || getCurrentTimeStr(),
+                    type: 'health',
+                    condition: state.healthCategory,
+                    memo: document.getElementById('health-memo').value.trim()
+                };
+                document.getElementById('health-memo').value = '';
+                setVoiceStatusBox('health', '', '');
+                resetFormTimes();
+                addRecord(rec, `体調（${state.healthCategory}）を記録しました！🏥`);
+            });
+
             // 下部ナビゲーション切り替え
             const navRecordBtn = document.getElementById('navRecordBtn');
             const navGraphBtn = document.getElementById('navGraphBtn');
+            const navHealthBtn = document.getElementById('navHealthBtn');
             const viewRecord = document.getElementById('view-record');
             const viewGraph = document.getElementById('view-graph');
+            const viewHealth = document.getElementById('view-health');
 
-            navRecordBtn.addEventListener('click', () => {
-                state.activeTab = 'record';
-                viewRecord.classList.remove('hidden');
-                viewGraph.classList.add('hidden');
-                navRecordBtn.className = 'flex flex-col items-center justify-center py-2 rounded-2xl bg-amber-50 text-amber-700 font-bold transition';
-                navGraphBtn.className = 'flex flex-col items-center justify-center py-2 rounded-2xl text-warm-muted hover:bg-cream-50 font-bold transition';
-                renderRecordView();
+            const setActiveMainTab = (tab) => {
+                state.activeTab = tab;
+                viewRecord.classList.toggle('hidden', tab !== 'record');
+                viewGraph.classList.toggle('hidden', tab !== 'graph');
+                viewHealth.classList.toggle('hidden', tab !== 'health');
+
+                const activeClass = 'flex flex-col items-center justify-center py-2 rounded-2xl bg-amber-50 text-amber-700 font-bold transition';
+                const inactiveClass = 'flex flex-col items-center justify-center py-2 rounded-2xl text-warm-muted hover:bg-cream-50 font-bold transition';
+                navRecordBtn.className = tab === 'record' ? activeClass : inactiveClass;
+                navGraphBtn.className = tab === 'graph' ? activeClass : inactiveClass;
+                navHealthBtn.className = tab === 'health'
+                    ? 'flex flex-col items-center justify-center py-2 rounded-2xl bg-rose-50 text-rose-700 font-bold transition'
+                    : inactiveClass;
+
+                if (tab === 'record') renderRecordView();
+                else if (tab === 'graph') renderGraphView();
+                else if (tab === 'health') renderHealthView();
+            };
+
+            navRecordBtn.addEventListener('click', () => setActiveMainTab('record'));
+            navGraphBtn.addEventListener('click', () => setActiveMainTab('graph'));
+            navHealthBtn.addEventListener('click', () => setActiveMainTab('health'));
+
+            // 体調一覧の絞り込みフィルター
+            document.querySelectorAll('.health-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.healthFilter = btn.dataset.healthFilter;
+                    document.querySelectorAll('.health-filter-btn').forEach(b => {
+                        if (b.dataset.healthFilter === state.healthFilter) {
+                            b.className = 'health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white shadow-xs transition';
+                        } else {
+                            b.className = 'health-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-warm-muted hover:text-warm-brown transition';
+                        }
+                    });
+                    renderHealthView();
+                });
             });
 
-            navGraphBtn.addEventListener('click', () => {
-                state.activeTab = 'graph';
-                viewRecord.classList.add('hidden');
-                viewGraph.classList.remove('hidden');
-                navGraphBtn.className = 'flex flex-col items-center justify-center py-2 rounded-2xl bg-amber-50 text-amber-700 font-bold transition';
-                navRecordBtn.className = 'flex flex-col items-center justify-center py-2 rounded-2xl text-warm-muted hover:bg-cream-50 font-bold transition';
-                renderGraphView();
+            document.getElementById('includeSoftPoopCheck').addEventListener('change', (e) => {
+                state.includeSoftPoop = e.target.checked;
+                renderHealthView();
             });
 
             // グラフの週別 / 月別 切り替え
@@ -1766,6 +2136,7 @@
                     saveLocalRecords();
                     renderRecordView();
                     if (state.activeTab === 'graph') renderGraphView();
+                    if (state.activeTab === 'health') renderHealthView();
                     showToast('サンプルデータを投入しました！');
                     postToCloud({ action: 'bulkAdd', records: samples });
                 }
@@ -1823,6 +2194,7 @@
                             saveLocalRecords();
                             renderRecordView();
                             if (state.activeTab === 'graph') renderGraphView();
+                            if (state.activeTab === 'health') renderHealthView();
                             showToast(`${merged.length}件の記録を読み込みました！`);
                             if (merged.length > 0) {
                                 postToCloud({ action: 'bulkAdd', records: merged });
@@ -1850,6 +2222,7 @@
                     saveLocalRecords();
                     renderRecordView();
                     if (state.activeTab === 'graph') renderGraphView();
+                    if (state.activeTab === 'health') renderHealthView();
                     showToast('すべての記録を消去しました');
                     postToCloud({ action: 'clear' });
                 }
