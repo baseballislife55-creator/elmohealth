@@ -209,9 +209,15 @@
                 <div class="p-5">
                     <!-- 1. ごはん入力フォーム -->
                     <form id="form-food" class="record-form space-y-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <label class="text-sm font-bold text-warm-brown">時間</label>
-                            <input type="time" id="food-time" required class="bg-cream-50 border border-cream-200 rounded-2xl px-4 py-2 font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-3">
+                                <label class="text-sm font-bold text-warm-brown">時間</label>
+                                <input type="time" id="food-time" required class="bg-cream-50 border border-cream-200 rounded-2xl px-4 py-2 font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300 disabled:opacity-40 disabled:bg-cream-100">
+                            </div>
+                            <label class="flex items-center justify-end gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="food-time-undecided" class="w-4 h-4 accent-amber-500 rounded">
+                                <span class="text-xs font-bold text-warm-muted">時間未定（置いておく・あとで入力）</span>
+                            </label>
                         </div>
 
                         <!-- ごはん音声入力エリア -->
@@ -646,6 +652,122 @@
         </div>
     </div>
 
+    <!-- 記録編集モーダル -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h2 id="editModalTitle" class="text-base sm:text-lg font-bold text-warm-brown flex items-center gap-2">
+                    <span>✏️</span> 記録を編集
+                </h2>
+                <button type="button" id="closeEditModalBtn" class="p-2 rounded-full bg-cream-100 hover:bg-cream-200 text-warm-brown">
+                    ✕
+                </button>
+            </div>
+
+            <form id="editRecordForm" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <input type="hidden" id="edit-type">
+
+                <!-- 日付・時間 -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-warm-muted mb-1">日付</label>
+                        <input type="date" id="edit-date" required class="w-full bg-cream-50 border border-cream-200 rounded-2xl px-3 py-2 font-bold text-sm text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-warm-muted mb-1">時間</label>
+                        <input type="time" id="edit-time" class="w-full bg-cream-50 border border-cream-200 rounded-2xl px-3 py-2 font-bold text-sm text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300 disabled:opacity-40 disabled:bg-cream-100">
+                    </div>
+                </div>
+
+                <!-- ごはん用の時間補助ボタン -->
+                <div id="edit-time-helpers" class="hidden flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200/70 rounded-2xl px-3 py-2">
+                    <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                        <input type="checkbox" id="edit-time-undecided" class="w-4 h-4 accent-amber-500 rounded">
+                        <span class="text-xs font-bold text-amber-900">時間未定</span>
+                    </label>
+                    <button type="button" id="editSetNowTimeBtn" class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition active:scale-95">
+                        ⏰ 今食べた（現在時刻）
+                    </button>
+                </div>
+
+                <!-- ごはん編集フィールド -->
+                <div id="edit-fields-food" class="hidden space-y-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <div class="bg-emerald-50/60 p-2.5 rounded-2xl border border-emerald-100">
+                            <label class="block text-[11px] font-bold text-emerald-800 mb-1">🥬 野菜 (g)</label>
+                            <input type="number" id="edit-food-veg" min="0" step="1" placeholder="0" class="edit-food-input w-full bg-white border border-emerald-200 rounded-xl px-2.5 py-1.5 text-right font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-emerald-300">
+                        </div>
+                        <div class="bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
+                            <label class="block text-[11px] font-bold text-orange-800 mb-1">🥫 缶詰 (g)</label>
+                            <input type="number" id="edit-food-can" min="0" step="1" placeholder="0" class="edit-food-input w-full bg-white border border-orange-200 rounded-xl px-2.5 py-1.5 text-right font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-orange-300">
+                        </div>
+                        <div class="bg-amber-50/60 p-2.5 rounded-2xl border border-amber-100">
+                            <label class="block text-[11px] font-bold text-amber-800 mb-1">🍠 芋 (g)</label>
+                            <input type="number" id="edit-food-potato" min="0" step="1" placeholder="0" class="edit-food-input w-full bg-white border border-amber-200 rounded-xl px-2.5 py-1.5 text-right font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300">
+                        </div>
+                        <div class="bg-sky-50/60 p-2.5 rounded-2xl border border-sky-100">
+                            <label class="block text-[11px] font-bold text-sky-800 mb-1">🐟 魚 (g)</label>
+                            <input type="number" id="edit-food-fish" min="0" step="1" placeholder="0" class="edit-food-input w-full bg-white border border-sky-200 rounded-xl px-2.5 py-1.5 text-right font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        </div>
+                        <div class="bg-purple-50/60 p-2.5 rounded-2xl border border-purple-100 col-span-2 sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-purple-800 mb-1">🥣 その他 (g)</label>
+                            <input type="number" id="edit-food-other" min="0" step="1" placeholder="0" class="edit-food-input w-full bg-white border border-purple-200 rounded-xl px-2.5 py-1.5 text-right font-bold text-warm-brown focus:outline-none focus:ring-2 focus:ring-purple-300">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-cream-100 rounded-2xl px-4 py-2.5">
+                        <span class="text-xs font-bold text-warm-brown">この回の合計</span>
+                        <span class="text-lg font-bold text-amber-600"><span id="edit-food-total">0</span> <span class="text-xs">g</span></span>
+                    </div>
+                </div>
+
+                <!-- うんち編集フィールド -->
+                <div id="edit-fields-poop" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-warm-muted mb-1.5">量</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-edit-poop-size="大" class="edit-poop-size-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">大（たっぷり）</button>
+                            <button type="button" data-edit-poop-size="小" class="edit-poop-size-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">小（すこし）</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-warm-muted mb-1.5">状態</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-edit-poop-cond="良" class="edit-poop-cond-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">✨ 良</button>
+                            <button type="button" data-edit-poop-cond="軟" class="edit-poop-cond-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition">💧 軟</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 体調カテゴリ編集フィールド -->
+                <div id="edit-fields-health" class="hidden space-y-1.5">
+                    <label class="block text-xs font-bold text-warm-muted">種類</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-edit-health-cat="吐いた" class="edit-health-cat-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-xs transition">🤮 吐いた</button>
+                        <button type="button" data-edit-health-cat="お薬" class="edit-health-cat-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-xs transition">💊 お薬</button>
+                        <button type="button" data-edit-health-cat="病院" class="edit-health-cat-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-xs transition">🏥 病院</button>
+                        <button type="button" data-edit-health-cat="体調メモ" class="edit-health-cat-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-xs transition">🩺 体調メモ</button>
+                    </div>
+                </div>
+
+                <!-- 共通メモ編集フィールド（うんち・散歩・おやつ・体調） -->
+                <div id="edit-fields-memo" class="hidden space-y-1.5">
+                    <label class="block text-xs font-bold text-warm-muted">メモ</label>
+                    <textarea id="edit-memo" rows="3" class="w-full bg-cream-50 border border-cream-200 rounded-2xl p-3 text-sm text-warm-brown focus:outline-none focus:ring-2 focus:ring-amber-300"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" id="cancelEditModalBtn" class="py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-warm-brown font-bold text-sm transition">
+                        キャンセル
+                    </button>
+                    <button type="submit" class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition active:scale-95">
+                        変更を保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- トースト通知 -->
     <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-warm-brown text-white text-sm font-bold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap">
         保存しました！
@@ -883,7 +1005,14 @@
         // フォームの時刻を現在時刻にリセット
         function resetFormTimes() {
             const now = getCurrentTimeStr();
-            document.getElementById('food-time').value = now;
+            const foodTimeEl = document.getElementById('food-time');
+            const foodUndecidedEl = document.getElementById('food-time-undecided');
+            if (foodUndecidedEl) foodUndecidedEl.checked = false;
+            if (foodTimeEl) {
+                foodTimeEl.disabled = false;
+                foodTimeEl.required = true;
+                foodTimeEl.value = now;
+            }
             document.getElementById('poop-time').value = now;
             document.getElementById('walk-time').value = now;
             document.getElementById('snack-time').value = now;
@@ -916,10 +1045,10 @@
             document.getElementById('datePicker').value = state.selectedDate;
             document.getElementById('summaryDateLabel').textContent = formatDisplayDate(state.selectedDate);
 
-            // 選択日のレコードを抽出・時間順ソート
+            // 選択日のレコードを抽出・時間順ソート（時間未定は末尾に表示）
             const dayRecords = state.records
                 .filter(r => r.date === state.selectedDate)
-                .sort((a, b) => a.time.localeCompare(b.time));
+                .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
 
             // ごはんサマリー計算
             let totals = { veg: 0, can: 0, potato: 0, fish: 0, other: 0 };
@@ -975,9 +1104,13 @@
                     if (rec.fish > 0) parts.push(`<span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700">魚 ${rec.fish}g</span>`);
                     if (rec.other > 0) parts.push(`<span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700">その他 ${rec.other}g</span>`);
 
+                    const timeBadge = rec.time
+                        ? `<span class="text-xs font-bold text-warm-muted bg-cream-100 px-2 py-0.5 rounded-lg">${escapeHtml(rec.time)}</span>`
+                        : `<span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-lg">⏰ 時間未定</span>`;
+
                     contentHtml = `
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="text-xs font-bold text-warm-muted bg-cream-100 px-2 py-0.5 rounded-lg">${escapeHtml(rec.time)}</span>
+                            ${timeBadge}
                             <span class="text-sm font-bold text-warm-brown">ごはん</span>
                             <span class="text-sm font-bold text-amber-600 ml-auto">${sum}g</span>
                         </div>
@@ -1048,13 +1181,21 @@
                     <div class="flex-1 min-w-0">
                         ${contentHtml}
                     </div>
-                    <button type="button" class="delete-rec-btn p-2 rounded-xl text-warm-muted/60 hover:text-rose-500 hover:bg-rose-50 transition shrink-0" aria-label="削除">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                    </button>
+                    <div class="flex items-center gap-0.5 shrink-0">
+                        <button type="button" class="edit-rec-btn p-2 rounded-xl text-warm-muted/70 hover:text-amber-600 hover:bg-amber-50 transition" aria-label="編集" title="編集">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </button>
+                        <button type="button" class="delete-rec-btn p-2 rounded-xl text-warm-muted/60 hover:text-rose-500 hover:bg-rose-50 transition" aria-label="削除" title="削除">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </div>
                 `;
 
+                card.querySelector('.edit-rec-btn').addEventListener('click', () => openEditModal(rec.id));
                 card.querySelector('.delete-rec-btn').addEventListener('click', () => deleteRecord(rec.id));
                 listEl.appendChild(card);
             });
@@ -1099,6 +1240,153 @@
             if (state.activeTab === 'health') renderHealthView();
             showToast('記録を削除しました');
             postToCloud({ action: 'delete', id });
+        }
+
+        // ==================== 記録編集モーダル ====================
+        const editState = {
+            poopSize: '大',
+            poopCond: '良',
+            healthCat: '吐いた'
+        };
+
+        function updateEditFoodTotal() {
+            const veg = Number(document.getElementById('edit-food-veg').value) || 0;
+            const can = Number(document.getElementById('edit-food-can').value) || 0;
+            const potato = Number(document.getElementById('edit-food-potato').value) || 0;
+            const fish = Number(document.getElementById('edit-food-fish').value) || 0;
+            const other = Number(document.getElementById('edit-food-other').value) || 0;
+            document.getElementById('edit-food-total').textContent = veg + can + potato + fish + other;
+        }
+
+        function setEditPoopSize(size) {
+            editState.poopSize = size;
+            document.querySelectorAll('.edit-poop-size-btn').forEach(b => {
+                if (b.dataset.editPoopSize === size) {
+                    b.className = 'edit-poop-size-btn py-2.5 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900 font-bold text-sm transition';
+                } else {
+                    b.className = 'edit-poop-size-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition';
+                }
+            });
+        }
+
+        function setEditPoopCond(cond) {
+            editState.poopCond = cond;
+            document.querySelectorAll('.edit-poop-cond-btn').forEach(b => {
+                if (b.dataset.editPoopCond === cond) {
+                    const style = cond === '良'
+                        ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                        : 'border-sky-400 bg-sky-50 text-sky-900';
+                    b.className = `edit-poop-cond-btn py-2.5 rounded-2xl border-2 font-bold text-sm transition ${style}`;
+                } else {
+                    b.className = 'edit-poop-cond-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-sm transition';
+                }
+            });
+        }
+
+        function setEditHealthCat(cat) {
+            editState.healthCat = cat;
+            const activeStyles = {
+                '吐いた': 'border-rose-400 bg-rose-50 text-rose-900',
+                'お薬': 'border-indigo-400 bg-indigo-50 text-indigo-900',
+                '病院': 'border-teal-400 bg-teal-50 text-teal-900',
+                '体調メモ': 'border-amber-400 bg-amber-50 text-amber-900'
+            };
+            document.querySelectorAll('.edit-health-cat-btn').forEach(b => {
+                if (b.dataset.editHealthCat === cat) {
+                    b.className = `edit-health-cat-btn py-2.5 rounded-2xl border-2 font-bold text-xs transition ${activeStyles[cat] || activeStyles['体調メモ']}`;
+                } else {
+                    b.className = 'edit-health-cat-btn py-2.5 rounded-2xl border-2 border-cream-200 bg-white text-warm-muted font-bold text-xs transition';
+                }
+            });
+        }
+
+        function openEditModal(id) {
+            const rec = state.records.find(r => r.id === id);
+            if (!rec) return;
+
+            const titleMap = {
+                food: '🍽️ ごはんの記録を編集',
+                poop: '💩 うんちの記録を編集',
+                walk: '🐾 散歩の記録を編集',
+                snack: '🦴 おやつの記録を編集',
+                health: '🏥 体調・お薬の記録を編集'
+            };
+            document.getElementById('editModalTitle').textContent = titleMap[rec.type] || '✏️ 記録を編集';
+            document.getElementById('edit-id').value = rec.id;
+            document.getElementById('edit-type').value = rec.type;
+            document.getElementById('edit-date').value = rec.date || state.selectedDate;
+
+            const editTimeEl = document.getElementById('edit-time');
+            const editUndecidedEl = document.getElementById('edit-time-undecided');
+            const timeHelpersEl = document.getElementById('edit-time-helpers');
+
+            if (rec.type === 'food') {
+                timeHelpersEl.classList.remove('hidden');
+                const isUndecided = !rec.time;
+                editUndecidedEl.checked = isUndecided;
+                editTimeEl.disabled = isUndecided;
+                editTimeEl.required = !isUndecided;
+                editTimeEl.value = rec.time || '';
+            } else {
+                timeHelpersEl.classList.add('hidden');
+                editUndecidedEl.checked = false;
+                editTimeEl.disabled = false;
+                editTimeEl.required = true;
+                editTimeEl.value = rec.time || getCurrentTimeStr();
+            }
+
+            // タイプ別フィールドの表示切り替え
+            document.getElementById('edit-fields-food').classList.toggle('hidden', rec.type !== 'food');
+            document.getElementById('edit-fields-poop').classList.toggle('hidden', rec.type !== 'poop');
+            document.getElementById('edit-fields-health').classList.toggle('hidden', rec.type !== 'health');
+            document.getElementById('edit-fields-memo').classList.toggle('hidden', rec.type === 'food');
+
+            if (rec.type === 'food') {
+                document.getElementById('edit-food-veg').value = rec.veg || '';
+                document.getElementById('edit-food-can').value = rec.can || '';
+                document.getElementById('edit-food-potato').value = rec.potato || '';
+                document.getElementById('edit-food-fish').value = rec.fish || '';
+                document.getElementById('edit-food-other').value = rec.other || '';
+                updateEditFoodTotal();
+            } else if (rec.type === 'poop') {
+                setEditPoopSize(rec.size || '大');
+                setEditPoopCond(rec.condition || '良');
+                document.getElementById('edit-memo').value = rec.memo || '';
+            } else if (rec.type === 'health') {
+                setEditHealthCat(rec.condition || '体調メモ');
+                document.getElementById('edit-memo').value = rec.memo || '';
+            } else {
+                document.getElementById('edit-memo').value = rec.memo || '';
+            }
+
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // レコード更新（ローカル差し替え＋クラウドへ delete → add でGAS無変更のまま更新）
+        async function updateRecord(updatedRec) {
+            const idx = state.records.findIndex(r => r.id === updatedRec.id);
+            if (idx === -1) return;
+
+            state.records[idx] = updatedRec;
+            saveLocalRecords();
+            renderRecordView();
+            if (state.activeTab === 'graph') renderGraphView();
+            if (state.activeTab === 'health') renderHealthView();
+            showToast('記録を更新しました！✏️');
+
+            // スプレッドシート側は既存API（delete → add）で差し替え保存
+            const deleted = await postToCloud({ action: 'delete', id: updatedRec.id });
+            if (deleted) {
+                await postToCloud({ action: 'add', record: updatedRec });
+            }
         }
 
         // ==================== 画面描画：体調一覧タブ ====================
@@ -1198,13 +1486,21 @@
                         </div>
                         ${memoHtml}
                     </div>
-                    <button type="button" class="delete-rec-btn p-2 rounded-xl text-warm-muted/60 hover:text-rose-500 hover:bg-rose-50 transition shrink-0" aria-label="削除">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                    </button>
+                    <div class="flex items-center gap-0.5 shrink-0">
+                        <button type="button" class="edit-rec-btn p-2 rounded-xl text-warm-muted/70 hover:text-amber-600 hover:bg-amber-50 transition" aria-label="編集" title="編集">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </button>
+                        <button type="button" class="delete-rec-btn p-2 rounded-xl text-warm-muted/60 hover:text-rose-500 hover:bg-rose-50 transition" aria-label="削除" title="削除">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </div>
                 `;
 
+                card.querySelector('.edit-rec-btn').addEventListener('click', () => openEditModal(rec.id));
                 card.querySelector('.delete-rec-btn').addEventListener('click', () => deleteRecord(rec.id));
                 listEl.appendChild(card);
             });
@@ -1873,6 +2169,16 @@
                 input.addEventListener('input', updateFoodFormTotal);
             });
 
+            // ごはんの「時間未定」チェックボックス連動
+            document.getElementById('food-time-undecided').addEventListener('change', (e) => {
+                const timeInput = document.getElementById('food-time');
+                timeInput.disabled = e.target.checked;
+                timeInput.required = !e.target.checked;
+                if (!e.target.checked && !timeInput.value) {
+                    timeInput.value = getCurrentTimeStr();
+                }
+            });
+
             // うんち選択ボタン
             document.querySelectorAll('.poop-size-btn').forEach(btn => {
                 btn.addEventListener('click', () => setPoopSize(btn.dataset.poopSize));
@@ -1907,10 +2213,13 @@
                     return;
                 }
 
+                const isUndecided = document.getElementById('food-time-undecided').checked;
+                const timeVal = isUndecided ? '' : (document.getElementById('food-time').value || getCurrentTimeStr());
+
                 const rec = {
                     id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
                     date: state.selectedDate,
-                    time: document.getElementById('food-time').value || getCurrentTimeStr(),
+                    time: timeVal,
                     type: 'food',
                     veg, can, potato, fish, other
                 };
@@ -1918,7 +2227,91 @@
                 setVoiceStatusBox('food', '', '');
                 resetFormTimes();
                 updateFoodFormTotal();
-                addRecord(rec, 'ごはんを記録しました！🍽️');
+                addRecord(rec, isUndecided ? 'ごはんを「時間未定」で記録しました！🍽️' : 'ごはんを記録しました！🍽️');
+            });
+
+            // 編集モーダルのイベント
+            const editModal = document.getElementById('editModal');
+            document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
+            document.getElementById('cancelEditModalBtn').addEventListener('click', closeEditModal);
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) closeEditModal();
+            });
+
+            document.querySelectorAll('.edit-food-input').forEach(input => {
+                input.addEventListener('input', updateEditFoodTotal);
+            });
+
+            document.getElementById('edit-time-undecided').addEventListener('change', (e) => {
+                const editTimeEl = document.getElementById('edit-time');
+                editTimeEl.disabled = e.target.checked;
+                editTimeEl.required = !e.target.checked;
+                if (!e.target.checked && !editTimeEl.value) {
+                    editTimeEl.value = getCurrentTimeStr();
+                }
+            });
+
+            document.getElementById('editSetNowTimeBtn').addEventListener('click', () => {
+                const editTimeEl = document.getElementById('edit-time');
+                document.getElementById('edit-time-undecided').checked = false;
+                editTimeEl.disabled = false;
+                editTimeEl.required = true;
+                editTimeEl.value = getCurrentTimeStr();
+            });
+
+            document.querySelectorAll('.edit-poop-size-btn').forEach(btn => {
+                btn.addEventListener('click', () => setEditPoopSize(btn.dataset.editPoopSize));
+            });
+            document.querySelectorAll('.edit-poop-cond-btn').forEach(btn => {
+                btn.addEventListener('click', () => setEditPoopCond(btn.dataset.editPoopCond));
+            });
+            document.querySelectorAll('.edit-health-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => setEditHealthCat(btn.dataset.editHealthCat));
+            });
+
+            document.getElementById('editRecordForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('edit-id').value;
+                const type = document.getElementById('edit-type').value;
+                const date = document.getElementById('edit-date').value || state.selectedDate;
+
+                let time = document.getElementById('edit-time').value;
+                if (type === 'food' && document.getElementById('edit-time-undecided').checked) {
+                    time = '';
+                } else if (!time) {
+                    time = getCurrentTimeStr();
+                }
+
+                const updated = { id, date, time, type };
+
+                if (type === 'food') {
+                    const veg = Number(document.getElementById('edit-food-veg').value) || 0;
+                    const can = Number(document.getElementById('edit-food-can').value) || 0;
+                    const potato = Number(document.getElementById('edit-food-potato').value) || 0;
+                    const fish = Number(document.getElementById('edit-food-fish').value) || 0;
+                    const other = Number(document.getElementById('edit-food-other').value) || 0;
+                    if (veg + can + potato + fish + other <= 0) {
+                        showToast('ごはんの量（g）を入力してください');
+                        return;
+                    }
+                    updated.veg = veg;
+                    updated.can = can;
+                    updated.potato = potato;
+                    updated.fish = fish;
+                    updated.other = other;
+                } else if (type === 'poop') {
+                    updated.size = editState.poopSize;
+                    updated.condition = editState.poopCond;
+                    updated.memo = document.getElementById('edit-memo').value.trim();
+                } else if (type === 'health') {
+                    updated.condition = editState.healthCat;
+                    updated.memo = document.getElementById('edit-memo').value.trim();
+                } else {
+                    updated.memo = document.getElementById('edit-memo').value.trim();
+                }
+
+                closeEditModal();
+                updateRecord(updated);
             });
 
             document.getElementById('form-poop').addEventListener('submit', (e) => {
